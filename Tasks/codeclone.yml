@@ -1,3 +1,4 @@
+
 apiVersion: tekton.dev/v1
 kind: Task
 metadata:
@@ -8,10 +9,11 @@ spec:
       type: string
 
   workspaces:
-    - name: shared-workspace
+    - name: code-store-location
 
   steps:
-    - name: clone
-      image: <image-with-git-installed>
+    - name: code-clone
+      image: alpine/git:latest
       script: |
-        git clone $(params.git-url) $(workspaces.shared-workspace.path)/source
+        echo "Git Backend code is cloning"
+        git clone $(params.git-url) $(workspaces.code-store-location.path)/backend-code

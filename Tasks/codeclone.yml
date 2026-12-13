@@ -2,15 +2,16 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   name: github-code-clone
-  namespace: ocp-tekton
 spec:
   params:
-    - name: dotnet-code
+    - name: git-url
       type: string
+
+  workspaces:
+    - name: shared-workspace
+
   steps:
-    - image: registry.redhat.io/ubi7/ubi-minimal #If Disconnected environement then, paste the url of internam registry github image link
-      command:
-        - /bin/bash
-        - '-c'
-        - echo
-        - $(inputs.params.dotnet-code)
+    - name: clone
+      image: <image-with-git-installed>
+      script: |
+        git clone $(params.git-url) $(workspaces.shared-workspace.path)/source
